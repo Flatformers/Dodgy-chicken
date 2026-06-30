@@ -1,0 +1,78 @@
+[gd_scene load_steps=11 format=3 uid="uid://77sqqt5okb4w"]
+
+[ext_resource type="Script" uid="uid://dt2epsbv1wful" path="res://Scripts/Chicken.gd" id="1_isa2u"]
+[ext_resource type="Texture2D" uid="uid://d3y5p2bo7jue6" path="res://Assets/Chicken.png" id="2_isa2u"]
+[ext_resource type="Texture2D" uid="uid://xcot6ky22meq" path="res://Assets/better chicken.png" id="3_tl7hd"]
+[ext_resource type="PackedScene" uid="uid://dhr7qqnk8ell7" path="res://Scenes/gun.tscn" id="4_jayuq"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_vs43v"]
+atlas = ExtResource("3_tl7hd")
+region = Rect2(0, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_nnst4"]
+atlas = ExtResource("3_tl7hd")
+region = Rect2(0, 16, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_tl7hd"]
+atlas = ExtResource("2_isa2u")
+region = Rect2(0, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_vtlia"]
+atlas = ExtResource("2_isa2u")
+region = Rect2(0, 16, 16, 16)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_vtlia"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_vs43v")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_nnst4")
+}],
+"loop": true,
+"name": &"idle",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_tl7hd")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_vtlia")
+}],
+"loop": true,
+"name": &"run",
+"speed": 5.0
+}]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_vs43v"]
+radius = 5.0
+
+[node name="Chicken" type="CharacterBody2D"]
+script = ExtResource("1_isa2u")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+sprite_frames = SubResource("SpriteFrames_vtlia")
+animation = &"run"
+autoplay = "idle"
+frame_progress = 0.752883
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, 2)
+shape = SubResource("CircleShape2D_vs43v")
+
+[node name="SprintTimer" type="Timer" parent="."]
+wait_time = 3.0
+one_shot = true
+autostart = true
+
+[node name="WaitTimer" type="Timer" parent="."]
+wait_time = 5.0
+one_shot = true
+
+[node name="Gun" parent="." instance=ExtResource("4_jayuq")]
+position = Vector2(1, 4)
+
+[connection signal="timeout" from="SprintTimer" to="." method="_on_timer_timeout"]
+[connection signal="timeout" from="WaitTimer" to="." method="_on_wait_timer_timeout"]

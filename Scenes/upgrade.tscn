@@ -1,0 +1,99 @@
+[gd_scene load_steps=6 format=3 uid="uid://cvn28jveedpru"]
+
+[ext_resource type="Texture2D" uid="uid://djb2vhpe3wltp" path="res://Assets/TemporaryButtons.png" id="1_47it6"]
+[ext_resource type="FontFile" uid="uid://xrrw1byknv0m" path="res://Assets/m5x7.ttf" id="2_f5ow3"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_f5ow3"]
+texture = ExtResource("1_47it6")
+region_rect = Rect2(1, 16, 14, 16)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_o0s84"]
+texture = ExtResource("1_47it6")
+region_rect = Rect2(1, 16, 14, 16)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_47it6"]
+texture = ExtResource("1_47it6")
+region_rect = Rect2(1, 16, 14, 16)
+
+[node name="Upgrade" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="PopUpContainer" type="MarginContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="NinePatchRect" type="NinePatchRect" parent="PopUpContainer"]
+custom_minimum_size = Vector2(300, 130)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+texture = ExtResource("1_47it6")
+region_rect = Rect2(0, 2, 16, 12)
+patch_margin_left = 2
+patch_margin_top = 2
+patch_margin_right = 2
+patch_margin_bottom = 2
+
+[node name="MarginContainer" type="MarginContainer" parent="PopUpContainer/NinePatchRect"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -6.0
+offset_bottom = 6.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="PopUpContainer/NinePatchRect/MarginContainer"]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+
+[node name="Label" type="Label" parent="PopUpContainer/NinePatchRect/MarginContainer/VBoxContainer"]
+texture_filter = 1
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_fonts/font = ExtResource("2_f5ow3")
+text = "Choose an Upgrade"
+
+[node name="ButtonContainer" type="HBoxContainer" parent="PopUpContainer/NinePatchRect/MarginContainer/VBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+theme_override_constants/separation = 18
+
+[node name="Button" type="Button" parent="PopUpContainer/NinePatchRect/MarginContainer/VBoxContainer/ButtonContainer"]
+custom_minimum_size = Vector2(80, 100)
+layout_mode = 2
+size_flags_horizontal = 0
+size_flags_vertical = 4
+theme_override_styles/hover = SubResource("StyleBoxTexture_f5ow3")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_o0s84")
+theme_override_styles/normal = SubResource("StyleBoxTexture_47it6")
+
+[node name="Button2" type="Button" parent="PopUpContainer/NinePatchRect/MarginContainer/VBoxContainer/ButtonContainer"]
+custom_minimum_size = Vector2(80, 100)
+layout_mode = 2
+size_flags_horizontal = 0
+size_flags_vertical = 4
+theme_override_styles/hover = SubResource("StyleBoxTexture_f5ow3")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_o0s84")
+theme_override_styles/normal = SubResource("StyleBoxTexture_47it6")
+
+[node name="Button3" type="Button" parent="PopUpContainer/NinePatchRect/MarginContainer/VBoxContainer/ButtonContainer"]
+custom_minimum_size = Vector2(80, 100)
+layout_mode = 2
+size_flags_horizontal = 0
+size_flags_vertical = 4
+theme_override_styles/hover = SubResource("StyleBoxTexture_f5ow3")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_o0s84")
+theme_override_styles/normal = SubResource("StyleBoxTexture_47it6")

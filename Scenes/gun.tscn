@@ -1,0 +1,85 @@
+[gd_scene load_steps=12 format=3 uid="uid://dhr7qqnk8ell7"]
+
+[ext_resource type="Script" uid="uid://cmnhcreowlhpi" path="res://Scripts/gun.gd" id="1"]
+[ext_resource type="Texture2D" uid="uid://c1vfm71syp78o" path="res://Assets/gun.png" id="2_t6ynv"]
+[ext_resource type="Texture2D" uid="uid://b04v6spsc00sh" path="res://Assets/reload animation.png" id="3_k4teu"]
+[ext_resource type="AudioStream" uid="uid://cljo1lamjyaco" path="res://Audio/nerf.mp3" id="4_k4teu"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ft2q4"]
+atlas = ExtResource("3_k4teu")
+region = Rect2(0, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_alhkf"]
+atlas = ExtResource("3_k4teu")
+region = Rect2(16, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_bsipy"]
+atlas = ExtResource("3_k4teu")
+region = Rect2(0, 16, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ftlo2"]
+atlas = ExtResource("3_k4teu")
+region = Rect2(16, 16, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_xlq0n"]
+atlas = ExtResource("3_k4teu")
+region = Rect2(0, 32, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ae81u"]
+atlas = ExtResource("3_k4teu")
+region = Rect2(16, 32, 16, 16)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_nxj5y"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_t6ynv")
+}],
+"loop": true,
+"name": &"default",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ft2q4")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_alhkf")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_bsipy")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ftlo2")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_xlq0n")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ae81u")
+}],
+"loop": true,
+"name": &"reload",
+"speed": 7.0
+}]
+
+[node name="Gun" type="Node2D"]
+script = ExtResource("1")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+position = Vector2(3, -1)
+sprite_frames = SubResource("SpriteFrames_nxj5y")
+animation = &"reload"
+
+[node name="Marker2D" type="Marker2D" parent="."]
+position = Vector2(7, -2)
+
+[node name="ReloadTimer" type="Timer" parent="."]
+wait_time = 0.44
+one_shot = true
+
+[node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("4_k4teu")
+bus = &"SFX"
+
+[connection signal="timeout" from="ReloadTimer" to="." method="_on_reload_timer_timeout"]

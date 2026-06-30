@@ -1,0 +1,61 @@
+[gd_scene load_steps=8 format=3 uid="uid://dmlcvnu74lkgj"]
+
+[ext_resource type="Texture2D" uid="uid://c4k1jmtf46vg3" path="res://Assets/zombie Chicken.png" id="1_h3kin"]
+[ext_resource type="Script" uid="uid://c64cuakhi1mdh" path="res://Scripts/zombie.gd" id="1_n70j1"]
+[ext_resource type="AudioStream" uid="uid://cotm7fp8tiyba" path="res://Audio/zombieDeath.mp3" id="3_iyl7r"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_n70j1"]
+atlas = ExtResource("1_h3kin")
+region = Rect2(0, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_iyl7r"]
+atlas = ExtResource("1_h3kin")
+region = Rect2(0, 16, 16, 16)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_vy0uf"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_n70j1")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_iyl7r")
+}],
+"loop": true,
+"name": &"walk",
+"speed": 5.0
+}]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_w2xga"]
+radius = 5.0
+
+[node name="zombie" type="CharacterBody2D"]
+collision_layer = 2
+collision_mask = 3
+script = ExtResource("1_n70j1")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+sprite_frames = SubResource("SpriteFrames_vy0uf")
+animation = &"walk"
+frame_progress = 0.245799
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+visibility_layer = 3
+position = Vector2(0, 2)
+shape = SubResource("CircleShape2D_w2xga")
+debug_color = Color(0.862036, 0.313091, 0.467035, 0.42)
+
+[node name="Area2D" type="Area2D" parent="."]
+collision_layer = 2
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D"]
+visibility_layer = 3
+position = Vector2(0, 2)
+shape = SubResource("CircleShape2D_w2xga")
+debug_color = Color(0.862036, 0.313091, 0.467035, 0.42)
+
+[node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("3_iyl7r")
+volume_db = 8.0
+bus = &"SFX"
